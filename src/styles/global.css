@@ -517,7 +517,8 @@ a.article-card:hover .article-visual img { transform: scale(1.025); filter: satu
 .dialog-copy dl { margin: 2rem 0 0; display: grid; grid-template-columns: repeat(3,1fr); border-block: 1px solid var(--line); }.dialog-copy dl div { padding: 1rem .8rem 1rem 0; }.dialog-copy dt { color: #aaa8b5; font: 720 .7rem/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; }.dialog-copy dd { margin: .48rem 0 0; font-size: .82rem; }
 .credential-issuer-link { --brand: var(--green); width: fit-content; min-height: 26px; display: inline-flex; align-items: center; gap: .38rem; padding: .28rem .46rem; border: 1px solid color-mix(in srgb, var(--brand) 30%, transparent); border-radius: 7px; color: #c7ff61; background: color-mix(in srgb, var(--brand) 6%, transparent); font: 680 .68rem/1 var(--mono); white-space: nowrap; box-shadow: inset 0 1px rgba(255,255,255,.04); transition: color .22s, border-color .22s, background .22s, box-shadow .22s, transform .22s; }
 .credential-issuer-link:hover, .credential-issuer-link:focus-visible { color: var(--brand); border-color: color-mix(in srgb, var(--brand) 58%, transparent); background: color-mix(in srgb, var(--brand) 9%, transparent); box-shadow: 0 0 20px color-mix(in srgb, var(--brand) 23%, transparent), inset 0 1px rgba(255,255,255,.055); transform: translateY(-1px); }
-.credential-issuer-link.offsec { --brand: #6295ef; color: var(--brand); }
+.brand-action.offsec, .credential-issuer-link.offsec { --brand: #6295ef; }
+.credential-issuer-link.offsec { color: var(--brand); }
 .credential-issuer-link.offsec img { width: 62px; height: 15px; object-fit: contain; }
 .credential-issuer-link:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
 .progress-dialog { width: min(720px, calc(100% - 32px)); padding: clamp(2rem, 5vw, 4rem); }.progress-dialog .dialog-copy { padding: 1.5rem 0 0; }.progress-modal-visual { min-height: 250px; display: grid; place-items: center; position: relative; border: 1px solid var(--line); border-radius: 18px; background: radial-gradient(circle, rgba(121,239,242,.08), transparent 50%); }.progress-modal-visual > svg { position: absolute; right: 20px; bottom: 20px; color: var(--pink-soft); }.cwes-mark.large { margin: 0; width: 180px; height: 180px; }
@@ -573,7 +574,6 @@ a.article-card:hover .article-visual img { transform: scale(1.025); filter: satu
 .credential-chip:is([data-credential="oscp"], [data-credential="oscp-plus"]) .credential-badge img,
 .credential-dialog:is([data-credential="oscp"], [data-credential="oscp-plus"]) .dialog-identity img { filter: drop-shadow(0 0 3px rgba(var(--credential-rgb),.2)); }
 [data-credential] .dialog-close:hover { border-color: var(--credential-soft); }
-.brand-action.offsec { --brand: #ed8c51; }
 .brand-action.zeropoint, .credential-issuer-link.zeropoint { --brand: #f09b9e; }
 .credential-issuer-link.zeropoint { color: var(--brand); }
 button.brand-action { font-family: inherit; font-size: 1rem; cursor: pointer; }
