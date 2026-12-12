@@ -537,6 +537,10 @@ a.article-card:hover .article-visual img { transform: scale(1.025); filter: satu
 .credential-chip[data-credential] svg { color: var(--credential-soft); }
 [data-credential] .credential-badge img { filter: drop-shadow(0 0 8px rgba(var(--credential-rgb),.45)); }
 [data-credential] .credential-badge::after { background: linear-gradient(105deg, transparent, rgba(255,255,255,.88), rgba(var(--credential-rgb),.44), transparent); }
+.credential-chip:is([data-credential="oscp"], [data-credential="oscp-plus"]) .credential-badge { overflow: visible; }
+.credential-chip:is([data-credential="oscp"], [data-credential="oscp-plus"]) .credential-badge::after { content: none; }
+.credential-chip[data-credential="oscp-plus"] .credential-badge img,
+.credential-dialog[data-credential="oscp-plus"] .dialog-identity img { scale: 1.12; }
 .credential-grid { grid-template-columns: repeat(4,minmax(0,338px)); gap: 1.4rem; }
 .credential-card[data-credential] { scroll-margin-top: 110px; }
 .credential-card[data-credential].badge-frame { --credential-ring: rgba(var(--credential-rgb),.56); border: 0; padding: calc(1.4rem + 2px); transform-style: flat; isolation: isolate; background: radial-gradient(circle at 50% 36%, rgba(var(--credential-rgb),.17), transparent 45%), linear-gradient(145deg,var(--credential-panel),#141a27); box-shadow: 0 0 0 5px rgba(var(--credential-rgb),.025), 0 28px 70px rgba(0,0,0,.28), inset 0 1px rgba(255,255,255,.05), inset 0 0 42px rgba(var(--credential-rgb),.045); }
@@ -566,7 +570,8 @@ a.article-card:hover .article-visual img { transform: scale(1.025); filter: satu
 [data-credential] .certificate-art::before { background: linear-gradient(120deg,rgba(var(--credential-rgb),.7),rgba(var(--credential-rgb),.2),rgba(var(--credential-rgb),.6)); }
 [data-credential] .certificate-art:hover { box-shadow: 0 30px 60px rgba(0,0,0,.42), 0 0 25px rgba(var(--credential-rgb),.2); }
 [data-credential] .dialog-identity img { filter: drop-shadow(0 0 10px rgba(var(--credential-rgb),.4)); }
-.credential-dialog[data-credential="oscp"] .dialog-identity img { filter: none; }
+.credential-chip:is([data-credential="oscp"], [data-credential="oscp-plus"]) .credential-badge img,
+.credential-dialog:is([data-credential="oscp"], [data-credential="oscp-plus"]) .dialog-identity img { filter: drop-shadow(0 0 3px rgba(var(--credential-rgb),.2)); }
 [data-credential] .dialog-close:hover { border-color: var(--credential-soft); }
 .brand-action.offsec { --brand: #ed8c51; }
 .brand-action.zeropoint, .credential-issuer-link.zeropoint { --brand: #f09b9e; }

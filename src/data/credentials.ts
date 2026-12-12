@@ -15,6 +15,7 @@ type AchievedCredential = Readonly<{
 )>;
 
 const oscpAssessment = "A timed, hands-on penetration testing assessment across standalone Windows and Linux systems and an Active Directory environment, followed by a professional report documenting findings and evidence.";
+export const offsecCredlyWalletUrl = "https://www.credly.com/users/alejandro-gomez-kholodilov/badges/other";
 
 export const crto = {
   id: "crto",
