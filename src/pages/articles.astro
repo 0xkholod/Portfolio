@@ -10,9 +10,9 @@ import {
   sortArticles,
 } from "../utils/articles";
 
-const articles = sortArticles(await getCollection("articles", ({ id, data }) => (
-  !id.startsWith("_templates/") && (import.meta.env.PROD ? !data.draft : true)
-)));
+if (import.meta.env.PROD) return Astro.redirect("/", 302);
+
+const articles = sortArticles(await getCollection("articles", ({ id }) => !id.startsWith("_templates/")));
 const featuredArticle = articles.find(({ data }) => data.featured) ?? articles[0];
 const archive = articles.filter((article) => article.id !== featuredArticle?.id);
 ---

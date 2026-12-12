@@ -14,9 +14,9 @@ import {
 } from "../../utils/articles";
 
 export const getStaticPaths = (async () => {
-  const articles = await getCollection("articles", ({ id, data }) => (
-    !id.startsWith("_templates/") && (import.meta.env.PROD ? !data.draft : true)
-  ));
+  if (import.meta.env.PROD) return [];
+
+  const articles = await getCollection("articles", ({ id }) => !id.startsWith("_templates/"));
 
   return articles.map((article) => ({
     params: { slug: articleSlug(article.id) },
@@ -27,9 +27,7 @@ export const getStaticPaths = (async () => {
 const { article } = Astro.props as { article: ArticleEntry };
 const { Content, headings } = await render(article);
 const articleHeadings = headings.filter(({ depth }) => depth === 2 || depth === 3);
-const allArticles = sortArticles(await getCollection("articles", ({ id, data }) => (
-  !id.startsWith("_templates/") && (import.meta.env.PROD ? !data.draft : true)
-)));
+const allArticles = sortArticles(await getCollection("articles", ({ id }) => !id.startsWith("_templates/")));
 const articleIndex = allArticles.findIndex(({ id }) => id === article.id);
 const newerArticle = articleIndex > 0 ? allArticles[articleIndex - 1] : undefined;
 const olderArticle = articleIndex >= 0 ? allArticles[articleIndex + 1] : undefined;

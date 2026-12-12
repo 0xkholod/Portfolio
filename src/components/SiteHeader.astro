@@ -9,7 +9,7 @@ const { current = "home" } = Astro.props;
 const links = [
   { href: "/about", label: "ABOUT ME", id: "about" },
   { href: "/journey", label: "JOURNEY", id: "journey" },
-  { href: "/articles", label: "ARTICLES", id: "articles" },
+  ...(import.meta.env.DEV ? [{ href: "/articles", label: "ARTICLES", id: "articles" }] : []),
   { href: "/credentials", label: "CREDENTIALS", id: "credentials" },
 ];
 ---
@@ -23,7 +23,7 @@ const links = [
     </span>
     <span>0xKHOLOD</span>
   </a>
-  <nav class="desktop-nav" aria-label="Primary navigation">
+  <nav class="desktop-nav" style={`--nav-columns: ${links.length + 1}`} aria-label="Primary navigation">
     {links.map((link) => (
       <a href={link.href} aria-current={current === link.id ? "page" : undefined}>{link.label}</a>
     ))}
