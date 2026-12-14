@@ -3,6 +3,12 @@ import { ArrowRight, BookOpen, Network, ShieldCheck, X } from "@lucide/astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PlatformLinks from "../components/PlatformLinks.astro";
 import { achievedCredentials } from "../data/credentials";
+
+const heroCredentialOrder = new Map(["oscp-plus", "oscp", "cpts", "cwes"].map((id, index) => [id, index]));
+const heroCredentials = [...achievedCredentials].sort((a, b) =>
+  (heroCredentialOrder.get(a.id) ?? heroCredentialOrder.size) -
+  (heroCredentialOrder.get(b.id) ?? heroCredentialOrder.size)
+);
 ---
 
 <BaseLayout current="home">
@@ -20,7 +26,7 @@ import { achievedCredentials } from "../data/credentials";
       <p class="legal-name">Alejandro Gómez Kholodilova</p>
       <p class="hero-description">I secure Active Directory environments and web applications, applying offensive-security knowledge to test, validate, and strengthen the environments I harden.</p>
       <div class="hero-credentials" aria-label="Achieved certifications">
-        {achievedCredentials.map((credential) => (
+        {heroCredentials.map((credential) => (
           <a class="credential-chip" data-credential={credential.id} href={`/credentials#${credential.id}`} aria-label={`View the verified ${credential.alias} credential`}>
             <span class="credential-badge"><img src={credential.badge} alt="" width="38" height="38" /></span>
             <span><small>VERIFIED CREDENTIAL</small><b>{credential.alias}</b></span>
